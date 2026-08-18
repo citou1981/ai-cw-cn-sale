@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ai-cw.cn · 品牌域名出售 | AI 财务 · AI 宠物</title>
+<meta name="description" content="ai-cw.cn 品牌域名出售：一个域名，覆盖 AI 财务 与 AI 宠物 两大热门赛道。5 字符简短易记，支持带价 Push 快速过户。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #F6F5F1;
+    --paper-2: #FBFAF7;
+    --surface: #FFFFFF;
+    --ink: #1F1D1A;
+    --ink-soft: #6B6760;
+    --hairline: #E6E2D9;
+    --finance: #0E7C66;
+    --finance-soft: #E2F1EC;
+    --pet: #C2603C;
+    --pet-soft: #F6E6DD;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(31,29,26,.04), 0 12px 30px rgba(31,29,26,.06);
+    --shadow-sm: 0 1px 2px rgba(31,29,26,.05), 0 6px 16px rgba(31,29,26,.05);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Noto Sans SC", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .display { font-family: "Space Grotesk", "Noto Sans SC", sans-serif; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(246,245,241,.82);
+    backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand .name { font-family: "Space Grotesk"; font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+  .brand .tag { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+  .nav-links { display: none; gap: 30px; }
+  .nav-links a { font-size: 15px; font-weight: 500; color: var(--ink-soft); transition: color .15s ease; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 22px; border-radius: 12px;
+    font-size: 15px; font-weight: 700; font-family: "Noto Sans SC";
+    cursor: pointer; transition: transform .12s ease, background .15s ease, box-shadow .15s ease;
+    border: 1px solid transparent;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-ink { background: var(--ink); color: #fff; }
+  .btn-ink:hover { background: #000; }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--hairline); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-finance { background: var(--finance); color: #fff; }
+  .btn-finance:hover { background: #0b6553; }
+  .nav-cta { min-height: 42px; padding: 0 18px; font-size: 14px; }
+
+  @media (min-width: 880px) {
+    .nav-links { display: flex; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 0 56px; text-align: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: .08em;
+    color: var(--finance); background: var(--finance-soft);
+    padding: 7px 16px; border-radius: 999px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--finance); }
+  .hero h1 {
+    font-family: "Space Grotesk"; font-weight: 700;
+    font-size: clamp(56px, 12vw, 132px); line-height: .98;
+    letter-spacing: -.03em; margin: 22px 0 18px;
+  }
+  .hero .tagline { font-size: clamp(18px, 2.4vw, 24px); font-weight: 500; color: var(--ink); max-width: 640px; margin: 0 auto; }
+  .hero .tagline b { font-weight: 700; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 34px; }
+
+  /* dual-meaning split */
+  .split {
+    display: grid; gap: 16px; margin-top: 48px;
+    grid-template-columns: 1fr;
+  }
+  .mean-card {
+    border-radius: var(--radius); padding: 30px 28px; text-align: left;
+    border: 1px solid var(--hairline); background: var(--surface);
+    box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+  }
+  .mean-card::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 5px;
+  }
+  .mean-card.fin::before { background: var(--finance); }
+  .mean-card.pet::before { background: var(--pet); }
+  .mean-card .kicker { font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  .mean-card.fin .kicker { color: var(--finance); }
+  .mean-card.pet .kicker { color: var(--pet); }
+  .mean-card .big { font-size: 30px; font-weight: 900; margin: 8px 0 6px; }
+  .mean-card .desc { font-size: 15px; color: var(--ink-soft); }
+  .mean-card .chip {
+    display: inline-flex; margin-top: 14px; font-family: "Space Grotesk";
+    font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+  }
+  .mean-card.fin .chip { background: var(--finance-soft); color: var(--finance); }
+  .mean-card.pet .chip { background: var(--pet-soft); color: var(--pet); }
+
+  @media (min-width: 720px) {
+    .split { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ---------- Section base ---------- */
+  section { padding: 60px 0; border-top: 1px solid var(--hairline); }
+  .sec-head { max-width: 720px; margin-bottom: 36px; }
+  .sec-label { font-family: "Space Grotesk"; font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+  .sec-title { font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -.01em; margin-top: 10px; }
+  .sec-sub { font-size: 17px; color: var(--ink-soft); margin-top: 12px; }
+
+  /* ---------- Pricing ---------- */
+  .price-card {
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 22px; padding: 38px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px;
+  }
+  .price-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .price-main .dom { font-family: "Space Grotesk"; font-weight: 700; font-size: 34px; }
+  .price-figure { font-family: "Space Grotesk"; font-weight: 700; font-size: clamp(40px, 7vw, 60px); letter-spacing: -.02em; }
+  .price-note { font-size: 15px; color: var(--ink-soft); font-weight: 500; }
+  .price-aside { font-size: 15px; color: var(--ink-soft); max-width: 320px; }
+  .price-aside b { color: var(--ink); font-weight: 700; }
+
+  /* meaning table */
+  .meaning-block { margin-top: 28px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .meaning-block { grid-template-columns: 1fr 1fr; } }
+  .m-row {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px;
+    padding: 22px 24px; display: flex; align-items: center; gap: 16px; box-shadow: var(--shadow-sm);
+  }
+  .m-row .glyph {
+    width: 46px; height: 46px; border-radius: 12px; flex: 0 0 auto;
+    display: grid; place-items: center; font-family: "Space Grotesk"; font-weight: 700; font-size: 18px;
+  }
+  .m-row.fin .glyph { background: var(--finance-soft); color: var(--finance); }
+  .m-row.pet .glyph { background: var(--pet-soft); color: var(--pet); }
+  .m-row .t { font-size: 17px; font-weight: 700; }
+  .m-row .s { font-size: 14px; color: var(--ink-soft); }
+
+  /* ---------- Advantages ---------- */
+  .adv-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 600px) { .adv-grid { grid-template-columns: 1fr 1fr; } }
+  .adv-item {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px;
+    padding: 26px; box-shadow: var(--shadow-sm);
+  }
+  .adv-item .num { font-family: "Space Grotesk"; font-weight: 700; font-size: 15px; color: var(--ink-soft); }
+  .adv-item .t { font-size: 18px; font-weight: 700; margin: 8px 0 6px; }
+  .adv-item .d { font-size: 15px; color: var(--ink-soft); }
+
+  /* ---------- Industries ---------- */
+  .ind-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .ind-grid { grid-template-columns: 1fr 1fr; } }
+  .ind-card { border-radius: 18px; padding: 30px; border: 1px solid var(--hairline); }
+  .ind-card.fin { background: var(--finance-soft); }
+  .ind-card.pet { background: var(--pet-soft); }
+  .ind-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
+  .ind-card.fin h3 { color: var(--finance); }
+  .ind-card.pet h3 { color: var(--pet); }
+  .ind-list { list-style: none; display: grid; gap: 12px; }
+  .ind-list li { font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+  .ind-list li::before {
+    content: ""; width: 8px; height: 8px; border-radius: 999px; flex: 0 0 auto;
+  }
+  .ind-card.fin .ind-list li::before { background: var(--finance); }
+  .ind-card.pet .ind-list li::before { background: var(--pet); }
+
+  /* ---------- Transaction ---------- */
+  .tx-card {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 18px;
+    padding: 30px 32px; box-shadow: var(--shadow-sm);
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .tx-card .ic { width: 48px; height: 48px; border-radius: 12px; background: var(--finance-soft); color: var(--finance); display: grid; place-items: center; flex: 0 0 auto; }
+  .tx-card .t { font-size: 18px; font-weight: 700; }
+  .tx-card .s { font-size: 15px; color: var(--ink-soft); }
+
+  /* ---------- Contact ---------- */
+  .contact-card {
+    background: var(--ink); color: #fff; border-radius: 22px; padding: 44px 36px;
+    text-align: center; box-shadow: var(--shadow);
+  }
+  .contact-card .label { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #B9B4AB; font-family: "Space Grotesk"; font-weight: 600; }
+  .contact-card h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 900; margin: 12px 0 22px; }
+  .mail-pill {
+    display: inline-flex; align-items: center; gap: 12px; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: 14px 22px;
+    font-family: "Space Grotesk"; font-weight: 600; font-size: clamp(18px, 3vw, 24px);
+  }
+  .mail-pill .at { color: var(--finance); }
+  .contact-card .sub { font-size: 15px; color: #C9C4BB; margin-top: 20px; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--hairline); padding: 40px 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .foot .name { font-family: "Space Grotesk"; font-weight: 700; font-size: 17px; }
+  .foot .meta { font-size: 13px; color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="name">ai-cw.cn</span>
+        <span class="tag">品牌域名出售</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#price">报价</a>
+        <a href="#advantages">域名优势</a>
+        <a href="#industries">适合行业</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+      <a class="btn btn-ink nav-cta" href="#contact">立即咨询</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" style="border-top:none">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span> 品牌域名 · 公开出售</span>
+      <h1 class="display">ai-cw.cn</h1>
+      <p class="tagline"><b>AI 财务</b> · <b>AI 宠物</b> —— 一个域名，覆盖两大热门赛道。</p>
+      <div class="cta-row">
+        <a class="btn btn-ink" href="#price">查看报价</a>
+        <a class="btn btn-ghost" href="#contact">联系卖家</a>
+      </div>
+
+      <div class="split">
+        <div class="mean-card fin">
+          <div class="kicker">含义一</div>
+          <div class="big">AI 财务</div>
+          <div class="desc">cw = 财务。直击智能财税、AI 开票、电子发票核心赛道。</div>
+          <span class="chip">cw = 财务</span>
+        </div>
+        <div class="mean-card pet">
+          <div class="kicker">含义二</div>
+          <div class="big">AI 宠物</div>
+          <div class="desc">cw = 宠物。适配宠物科技、智能硬件、宠物医疗 AI。</div>
+          <span class="chip">cw = 宠物</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="price">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Pricing</div>
+        <h2 class="sec-title">参考报价</h2>
+        <p class="sec-sub">单一域名，双重含义，价格可议，欢迎真诚买家咨询。</p>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="price-main">
+            <span class="dom">ai-cw.cn</span>
+            <span class="price-figure">¥10,000</span>
+            <span class="price-note">（可议）</span>
+          </div>
+          <p class="price-aside">含 <b>AI 财务</b> 与 <b>AI 宠物</b> 双重品牌含义，一次入手，两大赛道通用。</p>
+        </div>
+        <a class="btn btn-finance" href="#contact">咨询此域名</a>
+      </div>
+
+      <div class="meaning-block">
+        <div class="m-row fin">
+          <div class="glyph">财</div>
+          <div>
+            <div class="t">AI 财务（cw = 财务）</div>
+            <div class="s">智能财税 / AI 开票 / 电子发票</div>
+          </div>
+        </div>
+        <div class="m-row pet">
+          <div class="glyph">宠</div>
+          <div>
+            <div class="t">AI 宠物（cw = 宠物）</div>
+            <div class="s">宠物科技 / 智能硬件 / 宠物医疗 AI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages -->
+  <section id="advantages">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Why this domain</div>
+        <h2 class="sec-title">域名优势</h2>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-item">
+          <div class="num">01</div>
+          <div class="t">5 字符，简短易记</div>
+          <div class="d">ai-cw.cn 仅 5 个字符，输入快、传播强、不易拼错。</div>
+        </div>
+        <div class="adv-item">
+          <div class="num">02</div>
+          <div class="t">“AI” 前缀，直接锁定人工智能</div>
+          <div class="d">前缀 AI 天然契合人工智能定位，搜索与品牌联想占得先机。</div>
+        </div>
+        <div class="adv-item">
+          <div class="num">03</div>
+          <div class="t">“CW” 双关：财务 / 宠物</div>
+          <div class="d">一个缩写覆盖两条赛道，适用场景广，资产弹性更高。</div>
+        </div>
+        <div class="adv-item">
+          <div class="num">04</div>
+          <div class="t">.cn 后缀，适合国内品牌</div>
+          <div class="d">国别后缀利于国内用户信任与备案，防御性保护一步到位。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section id="industries">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Use cases</div>
+        <h2 class="sec-title">适合行业</h2>
+        <p class="sec-sub">同一域名，可在两条热门赛道之间自由切换。</p>
+      </div>
+      <div class="ind-grid">
+        <div class="ind-card fin">
+          <h3>AI 财务方向</h3>
+          <ul class="ind-list">
+            <li>智能财税</li>
+            <li>AI 开票</li>
+            <li>电子发票</li>
+          </ul>
+        </div>
+        <div class="ind-card pet">
+          <h3>AI 宠物方向</h3>
+          <ul class="ind-list">
+            <li>宠物科技</li>
+            <li>智能宠物硬件</li>
+            <li>宠物医疗 AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transaction -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">How to trade</div>
+        <h2 class="sec-title">交易方式</h2>
+      </div>
+      <div class="tx-card">
+        <div class="ic">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </div>
+        <div>
+          <div class="t">支持带价 Push，快速过户</div>
+          <div class="s">可通过主流域名平台带价 Push 完成交易，流程透明、过户迅速。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="label">Contact</div>
+        <h2>有意向？欢迎联系</h2>
+        <a class="mail-pill" href="mailto:55401165@qq.com">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span>55401165<span class="at">@</span>qq.com</span>
+        </a>
+        <p class="sub">点击上方邮箱即可直接发信，也可通过平台站内信联系。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap foot">
+      <div class="name">ai-cw.cn</div>
+      <div class="meta">© 2026 域名转让信息展示 · 交易以实际协议为准</div>
+    </div>
+  </footer>
+
+</body>
+</html>
